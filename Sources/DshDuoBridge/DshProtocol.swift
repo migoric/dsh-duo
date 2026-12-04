@@ -193,6 +193,30 @@ final class DshConnection: NSObject, ObservableObject {
 
     private var cookieHeader: String { "\(cookieName)=\(cookieValue)" }
 
+    // MARK: 通用 HTTP REST（dsh-go 的 /dsh-go/v1/* 端点，不带 RPC envelope）
+
+    /// 对已登录主机的原始 HTTP 请求。companion 等 dsh-go 专属端点用这套，
+    /// 与 `/api/<endpoint>` 的 client-request envelope 是不同的协议面。
+    func rest(_ method: String, _ path: String, body: [String: Any]? = nil) async throws -> DshRestResponse {
+        guard let base, !cookieValue.isEmpty else { throw DshError.notConnected }
+        var req = URLRequest(url: DshWire.url(base, path))
+        req.httpMethod = method
+        req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        req.setValue(authority, forHTTPHeaderField: "Host")
+        req.setValue(cookieHeader, forHTTPHeaderField: "Cookie")
+        if let body {
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONSerialization.data(withJSONObject: body)
+        }
+        let (data, resp) = try await session.data(for: req)
+        guard let http = resp as? HTTPURLResponse else { throw DshError.transport("无响应") }
+        if http.statusCode == 401 {
+            state = .unauthorized
+            throw DshError.unauthorized
+        }
+        return DshRestResponse(status: http.statusCode, data: data)
+    }
+
     // MARK: HTTP RPC
 
     func call(_ endpoint: String, _ args: [String: Any] = [:]) async throws -> Any? {

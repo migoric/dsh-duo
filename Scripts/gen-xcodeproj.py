@@ -20,7 +20,10 @@ GROUPS = {
         str(p.relative_to(ROOT / "Sources" / "DshDuoApp"))
         for p in (ROOT / "Sources" / "DshDuoApp").rglob("*.swift")
     ),
-    "DshDuoBridge": ["Bridge.swift", "FlutterEngineBridge.swift", "DshProtocol.swift", "LiveBackend.swift"],
+    "DshDuoBridge": sorted(
+        str(p.relative_to(ROOT / "Sources" / "DshDuoBridge"))
+        for p in (ROOT / "Sources" / "DshDuoBridge").rglob("*.swift")
+    ),
     "DshDuoCore": ["Models.swift"],
     "DshDuoNative": sorted(
         str(p.relative_to(ROOT / "Sources" / "DshDuoNative"))

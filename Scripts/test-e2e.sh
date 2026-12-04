@@ -23,6 +23,7 @@ echo "==> 编译协议层 + E2E harness"
 swiftc -O \
   -parse-as-library \
   Sources/DshDuoBridge/DshProtocol.swift \
+  Sources/DshDuoBridge/DshRestResponse.swift \
   Tests/protocol_e2e.swift \
   -o "$TMP/e2e"
 
@@ -35,6 +36,7 @@ swiftc -O \
   Sources/DshDuoCore/Models.swift \
   Sources/DshDuoBridge/Bridge.swift \
   Sources/DshDuoBridge/DshProtocol.swift \
+  Sources/DshDuoBridge/DshRestResponse.swift \
   Sources/DshDuoBridge/LiveBackend.swift \
   Tests/backend_e2e.swift \
   -o "$TMP/backend"

@@ -39,18 +39,20 @@
 4. 验证竖排工具栏项是否都可见、overflow 菜单是否正确
 5. **验收**：三姿态下无控件不可达、无折痕遮挡关键按钮
 
-## 阶段 4：追平完整能力
+## 阶段 4：追平完整能力（2026-12-04 大部分已落地）
 
-按依赖顺序（每步可独立验证）：
-
-| 顺序 | 能力 | 复用资产 |
+| 能力 | 状态 | 落地方式 |
 |---|---|---|
-| 1 | 本机引擎 install/start/stop | `EngineChannel.swift` + `runtime/ios` |
-| 2 | 文件、媒体、通知、深链 | `DshPlugin` + `NativeFilesChannel` + gated 层 |
-| 3 | 远程本机 | `packages/dsh_remote` Noise IK + WebRTC |
-| 4 | 手机操控 | `IOSPhoneScreen` + CoreDevice/XCTest（已搬入纯层） |
-| 5 | 语音、桌宠、实时活动、分享扩展、Widget | gated 层对应文件 |
-| 6 | 酒馆、伙伴 | `dsh_tavern` + `companion` |
+| 本机引擎 install/start/stop | ✅ | `EngineService` + binary embed |
+| 远程电脑 dsh web（局域网/Mac） | ✅ | 协议层接受任意 host，见 `docs/REMOTE-MAC.md` |
+| 文件/媒体/语音/触感/诊断/灵岛 通道 | ✅ | `NativeCapabilitiesView` 经 FlutterCompat 真实调用 27 通道 |
+| 伙伴 | ✅ | `CompanionBackend` → `/dsh-go/v1/companion`（需 dsh-go 主机） |
+| 论坛 | ✅ | `ForumBackend` → 自托管 Discourse REST，BYOK User API Key |
+| 酒馆（核心闭环） | ✅ | `TavernBackend`：V3 角色卡 + 多会话 + Chat Completions BYOK + 本地持久化 |
+| 酒馆高级项（脚本/正则/变量/世界书/Live2D） | ⬜ 未迁移 | 上游 `dsh_tavern` 13k+ 行 Dart，需长期重写 |
+| 远程本机 P2P（Noise IK + WebRTC） | ⬜ 未迁移 | 上游 `dsh_remote` 仅 vendored 参考，零 Swift 实现 |
+| 手机操控 UI | ⚠️ 源码搬入 | `IOSPhoneScreen` 等已编译，但无 UI 入口、未真机验证 |
+| 桌宠/实时活动/Widget/分享扩展 UI | ⚠️ 源码搬入 | gated 层同名剥壳版已编译，无 UI 入口 |
 
 ## 阶段 5：持久化与体验打磨
 

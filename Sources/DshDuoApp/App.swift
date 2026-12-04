@@ -5,6 +5,10 @@ struct DshDuoApp: App {
     @StateObject private var backend = LiveBackend()
     /// 本机引擎（纯 Swift EngineService，零 Flutter）。
     @StateObject private var engine = LocalEngineController()
+    /// 扩展模块：论坛 / 酒馆 / 原生能力（伙伴在 RootView 内，共用主连接）。
+    @StateObject private var forum = ForumBackend()
+    @StateObject private var tavern = TavernBackend()
+    @StateObject private var nativeCaps = NativeCapabilitiesBackend()
 
     init() {
         // 注册 dsh-go 的全部原生通道（27 Method + 9 Event，启动日志会核对）。
@@ -19,6 +23,9 @@ struct DshDuoApp: App {
         WindowGroup {
             RootView(backend: backend)
                 .environmentObject(engine)
+                .environmentObject(forum)
+                .environmentObject(tavern)
+                .environmentObject(nativeCaps)
         }
     }
 }

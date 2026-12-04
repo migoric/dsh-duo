@@ -3,13 +3,27 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var backend: LiveBackend
     @EnvironmentObject var engine: LocalEngineController
+    @EnvironmentObject var forum: ForumBackend
+    @EnvironmentObject var tavern: TavernBackend
+    @EnvironmentObject var nativeCaps: NativeCapabilitiesBackend
     @StateObject private var poseState = DuoPoseState()
+    /// 伙伴共用主后端那条已登录连接（companion 走 /dsh-go/v1/companion）。
+    @StateObject private var companion: CompanionBackend
     @Environment(\.toolbarVerticalEdge) private var toolbarVerticalEdge
     @State private var showDiagnostics = false
     @State private var showActivity = false
     @State private var showConnect = false
     @State private var showSessions = false
     @State private var showLocalEngine = false
+    @State private var showCompanion = false
+    @State private var showForum = false
+    @State private var showTavern = false
+    @State private var showNativeCaps = false
+
+    init(backend: LiveBackend) {
+        self.backend = backend
+        _companion = StateObject(wrappedValue: CompanionBackend(connection: backend.connection))
+    }
 
     /// 上次用的启动 URL（含 token 的整行），存在 UserDefaults。token 每次进程启动会变，
     /// 但用户习惯直接粘 `dsh web` 打印的那一行，记下来省得重复粘贴。
@@ -34,6 +48,18 @@ struct RootView: View {
             }
             .sheet(isPresented: $showSessions) { sessionsSheet }
             .sheet(isPresented: $showLocalEngine) { localEngineSheet }
+            .sheet(isPresented: $showCompanion) {
+                NavigationStack { CompanionView(backend: companion) }
+            }
+            .sheet(isPresented: $showForum) {
+                NavigationStack { ForumView(backend: forum) }
+            }
+            .sheet(isPresented: $showTavern) {
+                NavigationStack { TavernView(backend: tavern) }
+            }
+            .sheet(isPresented: $showNativeCaps) {
+                NavigationStack { NativeCapabilitiesView(backend: nativeCaps) }
+            }
             .task {
                 // 诊断开关：一键跑通「安装 → 启动本机引擎 → 连接」链路。
                 let autostart = ProcessInfo.processInfo.environment["DSH_DUO_AUTOSTART_ENGINE"]
@@ -181,6 +207,18 @@ struct RootView: View {
         ToolbarOverflowMenu {
             Button { showLocalEngine = true } label: {
                 Label("本机引擎", systemImage: "cpu")
+            }
+            Button { showCompanion = true } label: {
+                Label("伙伴", systemImage: "heart")
+            }
+            Button { showForum = true } label: {
+                Label("论坛", systemImage: "bubble.left.and.bubble.right")
+            }
+            Button { showTavern = true } label: {
+                Label("酒馆", systemImage: "books.vertical")
+            }
+            Button { showNativeCaps = true } label: {
+                Label("原生能力", systemImage: "wrench.curly")
             }
             Button { showActivity = true } label: {
                 Label("活动", systemImage: "waveform.path.ecg")

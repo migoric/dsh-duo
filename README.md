@@ -2,7 +2,7 @@
 
 面向 **iPhone Duo** 的原生 Swift DSH 客户端。用双屏/折叠形态承载"Agent 执行 vs 人监督"的交互，直连 dsh web 的 HTTP/WebSocket 协议——**聊天、会话、审批、轨迹全部是真实数据，不是假数据**。
 
-> 状态：**真实后端 + 本机引擎产物均已接入**。模拟器构建 `BUILD SUCCEEDED`，引擎 framework / runtime.zip 已嵌入并校验通过；协议与数据后端端到端 15/15 通过，通道层 E2E 通过。真机三姿态仍待 iPhone Duo 验证。
+> 状态：**真实后端 + 本机引擎 + 扩展模块（伙伴/论坛/酒馆/原生能力）全部接入**。76 个 Swift 文件构建 `BUILD SUCCEEDED`；协议后端 E2E 15/15、通道层 3/3、新模块模型 23/23、伙伴真实 HTTP 10/10 全部通过。真机三姿态仍待 iPhone Duo 验证。
 
 iPhone Duo 模拟器实测（2026-12-04）：
 
@@ -26,7 +26,14 @@ iPhone Duo 模拟器实测（2026-12-04）：
 | 审批 | `$events` waterfall `approval/request` → 审批卡；`$events/result` 回答 allow/reject | ✅ E2E |
 | 取消生成 | `session/cancel` | ✅ |
 | 断线重连 | mux 自动重连 + 退避（cookie 30 天内复用） | 代码就位 |
-| 本机引擎 | NodeMobile 同进程启动 | ✅ 纯 Swift EngineService，待 embed 二进制产物 |
+| 本机引擎 | NodeMobile 同进程启动 | ✅ 纯 Swift EngineService + 二进制 embed |
+| 远程 Mac dsh web | 任意 `http(s)://host:port/?token=...`，局域网/远程 | ✅ 见 [`docs/REMOTE-MAC.md`](docs/REMOTE-MAC.md) |
+| 伙伴 | `/dsh-go/v1/companion` snapshot/events/memories | ✅ 真实 HTTP E2E 10/10 |
+| 论坛 | 自托管 Discourse REST（主题/搜索/回复/点赞），BYOK User API Key | ✅ 模型 E2E |
+| 酒馆 | 本地引擎：V3 角色卡 + 多会话 + Chat Completions BYOK | ✅ 模型 E2E |
+| 原生能力 | 27 通道真实调用面板（文件/媒体/语音/触感/诊断…） | ✅ 通道 E2E |
+
+**扩展模块边界**：伙伴需要 dsh-go 主机（本机引擎或远程 Mac 的 dsh-Go），官方 harness 没有 `/dsh-go/v1/*` 端点会如实提示；论坛对接 Discourse 而非 dsh 后端；酒馆是 Swift 重写的核心闭环（角色卡/会话/生成），**未迁移**上游的角色脚本、正则替换、变量、世界书、Live2D。
 
 **关键**：协议层（`DshProtocol.swift`）是纯 Swift `URLSession` 实现——HTTP JSON RPC + WebSocket mux，**不依赖 Flutter/Dart SDK**。之前那版空壳（FixtureBackend 假数据）已被 `LiveBackend` 完全替换。
 

@@ -32,6 +32,28 @@ SESSIONS = [
                      "values": {"title": "修复登录态竞态"}}},
 ]
 
+COMPANION_SNAPSHOT = {
+    "storeId": "store-test", "revision": 7, "memoryRevision": 1,
+    "state": {"valence": 0.8, "energy": 0.6, "closeness": 0.42,
+              "activity": "play", "thought": "测试伙伴"},
+    "capabilities": {"memories": True, "automaticRecall": False},
+}
+COMPANION_MEMORIES = {
+    "storeId": "store-test", "revision": 7,
+    "memories": [
+        {"id": "m1", "text": "用户喜欢咖啡", "kind": "preference",
+         "keywords": ["咖啡"], "pinned": True},
+    ],
+}
+
+def _json(handler, obj):
+    handler.send_response(200)
+    handler.send_header("Content-Type", "application/json")
+    data = json.dumps(obj).encode()
+    handler.send_header("Content-Length", str(len(data)))
+    handler.end_headers()
+    handler.wfile.write(data)
+
 def ws_accept(key: str) -> str:
     return base64.b64encode(hashlib.sha1((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()).digest()).decode()
 
@@ -87,12 +109,26 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
         elif self.path == "/":
             self.send_response(200); self.send_header("Content-Length", "2"); self.end_headers(); self.wfile.write(b"ok")
+        elif self.path == "/dsh-go/v1/companion":
+            _json(self, COMPANION_SNAPSHOT)
+        elif self.path == "/dsh-go/v1/companion/memories":
+            _json(self, COMPANION_MEMORIES)
         else:
             self.send_response(404); self.send_header("Content-Length", "0"); self.end_headers()
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
         body = json.loads(self.rfile.read(n))
+        if self.path == "/dsh-go/v1/companion/events":
+            _json(self, {**COMPANION_SNAPSHOT, "revision": body.get("expectedRevision", 7) + 1,
+                         "state": {**COMPANION_SNAPSHOT["state"], "activity": body.get("type", "idle")}})
+            return
+        if self.path == "/dsh-go/v1/companion/memories":
+            _json(self, {"revision": body.get("expectedRevision", 7) + 1})
+            return
+        if self.path == "/dsh-go/v1/companion/memories/delete":
+            _json(self, {"revision": body.get("expectedRevision", 7) + 1})
+            return
         method = body.get("method", "")
         rpcid = body.get("rpcId", "")
         if method == "session/list":
@@ -264,6 +300,26 @@ def handle_conn(conn):
             else:
                 conn.sendall((f"HTTP/1.1 303 See Other\r\nSet-Cookie: dsh-auth-test=v1.payload.sig; Max-Age=2592000; Path=/; HttpOnly\r\n"
                               f"Location: ./\r\nContent-Length: 0\r\n\r\n").encode())
+        elif path.startswith("/dsh-go/v1/companion"):
+            n = int(headers.get("Content-Length", 0))
+            while len(rest) < n:
+                rest += conn.recv(n - len(rest))
+            body = json.loads(rest[:n].decode()) if n else {}
+            if path == "/dsh-go/v1/companion":
+                obj = COMPANION_SNAPSHOT
+            elif path == "/dsh-go/v1/companion/memories" and first.startswith("GET"):
+                obj = COMPANION_MEMORIES
+            elif path == "/dsh-go/v1/companion/memories":
+                obj = {"revision": body.get("expectedRevision", 7) + 1}
+            elif path == "/dsh-go/v1/companion/events":
+                obj = {**COMPANION_SNAPSHOT, "revision": body.get("expectedRevision", 7) + 1,
+                       "state": {**COMPANION_SNAPSHOT["state"], "activity": body.get("type", "idle")}}
+            elif path == "/dsh-go/v1/companion/memories/delete":
+                obj = {"revision": body.get("expectedRevision", 7) + 1}
+            else:
+                obj = COMPANION_SNAPSHOT
+            data = json.dumps(obj).encode()
+            conn.sendall((f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(data)}\r\nConnection: close\r\n\r\n").encode() + data)
         elif path.startswith("/api/"):
             n = int(headers.get("Content-Length", 0))
             # body 可能还没读完

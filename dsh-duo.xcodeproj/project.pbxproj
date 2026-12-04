@@ -74,6 +74,15 @@
 		AC000000000000000000000041 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000041; };
 		AC000000000000000000000042 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000042; };
 		AC000000000000000000000043 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000043; };
+		AC000000000000000000000044 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000044; };
+		AC000000000000000000000045 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000045; };
+		AC000000000000000000000046 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000046; };
+		AC000000000000000000000047 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000047; };
+		AC000000000000000000000048 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000048; };
+		AC000000000000000000000049 /* in Sources */ = {isa = PBXBuildFile; fileRef = AB000000000000000000000049; };
+		AC00000000000000000000004A /* in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000004A; };
+		AC00000000000000000000004B /* in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000004B; };
+		AC00000000000000000000004C /* in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000000004C; };
 		AA0000000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000010 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -82,69 +91,78 @@
 		AB000000000000000000000002 /* DuoPose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuoPose.swift"; sourceTree = "<group>"; };
 		AB000000000000000000000003 /* LocalEngineController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalEngineController.swift"; sourceTree = "<group>"; };
 		AB000000000000000000000004 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootView.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000005 /* Panes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/Panes.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000006 /* WorkspaceLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkspaceLayout.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000007 /* Bridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bridge.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000008 /* FlutterEngineBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlutterEngineBridge.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000009 /* DshProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DshProtocol.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000A /* LiveBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveBackend.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000C /* BridgeShims.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BridgeShims.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000D /* CompanionSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CompanionSnapshot.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000E /* ContinuedRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContinuedRun.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000000F /* DiagnosticsChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DiagnosticsChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000010 /* DshPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DshPlugin.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000011 /* EngineChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000012 /* EngineRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineRuntime.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000013 /* EngineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineService.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000014 /* EngineSkills.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineSkills.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000015 /* FeelChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeelChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000016 /* FlutterCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlutterCompat.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000017 /* GuestChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000018 /* GuestKernelAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestKernelAccess.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000019 /* GuestRootfsArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestRootfsArchive.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001A /* GuestRootfsInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestRootfsInstaller.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001B /* IOSAudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSAudioSessionCoordinator.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001C /* IOSBackgroundProtection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSBackgroundProtection.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001D /* IOSBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSBrowser.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001E /* IOSCompanionVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSCompanionVoice.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000001F /* IOSCompanionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSCompanionWidget.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000020 /* IOSLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSLiveActivity.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000021 /* IOSPhoneActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneActions.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000022 /* IOSPhoneBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneBridge.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000023 /* IOSPhoneClipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneClipboard.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000024 /* IOSPhoneCoreActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneCoreActions.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000025 /* IOSPhoneCoreDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneCoreDevice.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000026 /* IOSPhoneDDI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneDDI.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000027 /* IOSPhoneLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneLink.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000028 /* IOSPhoneOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneOperation.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000029 /* IOSPhonePairingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhonePairingStore.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002A /* IOSPhoneRPCDispatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneRPCDispatch.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002B /* IOSPhoneResultEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneResultEnvelope.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002C /* IOSPhoneRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneRunner.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002D /* IOSPhoneScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneScreen.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002E /* IOSPhoneSelfRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneSelfRunner.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000002F /* IOSPhoneTaskConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneTaskConsent.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000030 /* IOSSystemTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSSystemTools.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000031 /* IslandsChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IslandsChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000032 /* LaunchChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000033 /* LiveActivityShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveActivityShared.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000034 /* NativeBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeBootstrap.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000035 /* NativeFilesChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeFilesChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000036 /* NativeMediaChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeMediaChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000037 /* PerformanceChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PerformanceChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000038 /* IOSPetOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/IOSPetOverlay.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000039 /* PetOverlayFrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayFrameRenderer.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003A /* PetOverlayPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayPack.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003B /* PetOverlayPictureInPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayPictureInPicture.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003C /* PetOverlayState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayState.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003D /* PhoneRunnerBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhoneRunnerBootstrap.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003E /* PhoneRunnerObservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhoneRunnerObservation.swift"; sourceTree = "<group>"; };
-		AB00000000000000000000003F /* ShareChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000040 /* ShareInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareInbox.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000041 /* SiriIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SiriIntents.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000042 /* UsageChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UsageChannel.swift"; sourceTree = "<group>"; };
-		AB000000000000000000000043 /* VoiceChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VoiceChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000005 /* CompanionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/CompanionView.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000006 /* ForumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/ForumView.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000007 /* NativeCapabilitiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/NativeCapabilitiesView.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000008 /* Panes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/Panes.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000009 /* TavernView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/TavernView.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000A /* WorkspaceLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkspaceLayout.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000B /* Bridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bridge.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000C /* CompanionBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CompanionBackend.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000D /* DshProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DshProtocol.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000E /* DshRestResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DshRestResponse.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000000F /* FlutterEngineBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlutterEngineBridge.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000010 /* ForumBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ForumBackend.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000011 /* LiveBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveBackend.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000012 /* NativeCapabilitiesBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeCapabilitiesBackend.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000013 /* TavernBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TavernBackend.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000014 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000015 /* BridgeShims.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BridgeShims.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000016 /* CompanionSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CompanionSnapshot.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000017 /* ContinuedRun.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContinuedRun.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000018 /* DiagnosticsChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DiagnosticsChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000019 /* DshPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DshPlugin.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001A /* EngineChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001B /* EngineRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineRuntime.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001C /* EngineService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineService.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001D /* EngineSkills.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EngineSkills.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001E /* FeelChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FeelChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000001F /* FlutterCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlutterCompat.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000020 /* GuestChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000021 /* GuestKernelAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestKernelAccess.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000022 /* GuestRootfsArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestRootfsArchive.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000023 /* GuestRootfsInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuestRootfsInstaller.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000024 /* IOSAudioSessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSAudioSessionCoordinator.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000025 /* IOSBackgroundProtection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSBackgroundProtection.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000026 /* IOSBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSBrowser.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000027 /* IOSCompanionVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSCompanionVoice.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000028 /* IOSCompanionWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSCompanionWidget.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000029 /* IOSLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSLiveActivity.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002A /* IOSPhoneActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneActions.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002B /* IOSPhoneBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneBridge.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002C /* IOSPhoneClipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneClipboard.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002D /* IOSPhoneCoreActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneCoreActions.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002E /* IOSPhoneCoreDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneCoreDevice.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000002F /* IOSPhoneDDI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneDDI.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000030 /* IOSPhoneLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneLink.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000031 /* IOSPhoneOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneOperation.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000032 /* IOSPhonePairingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhonePairingStore.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000033 /* IOSPhoneRPCDispatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneRPCDispatch.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000034 /* IOSPhoneResultEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneResultEnvelope.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000035 /* IOSPhoneRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneRunner.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000036 /* IOSPhoneScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneScreen.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000037 /* IOSPhoneSelfRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneSelfRunner.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000038 /* IOSPhoneTaskConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSPhoneTaskConsent.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000039 /* IOSSystemTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IOSSystemTools.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003A /* IslandsChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IslandsChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003B /* LaunchChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003C /* LiveActivityShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LiveActivityShared.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003D /* NativeBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeBootstrap.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003E /* NativeFilesChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeFilesChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000003F /* NativeMediaChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NativeMediaChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000040 /* PerformanceChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PerformanceChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000041 /* IOSPetOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/IOSPetOverlay.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000042 /* PetOverlayFrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayFrameRenderer.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000043 /* PetOverlayPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayPack.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000044 /* PetOverlayPictureInPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayPictureInPicture.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000045 /* PetOverlayState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PetOverlay/PetOverlayState.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000046 /* PhoneRunnerBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhoneRunnerBootstrap.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000047 /* PhoneRunnerObservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PhoneRunnerObservation.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000048 /* ShareChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareChannel.swift"; sourceTree = "<group>"; };
+		AB000000000000000000000049 /* ShareInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareInbox.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000004A /* SiriIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SiriIntents.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000004B /* UsageChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UsageChannel.swift"; sourceTree = "<group>"; };
+		AB00000000000000000000004C /* VoiceChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VoiceChannel.swift"; sourceTree = "<group>"; };
 		AA0000000000000000000010 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA0000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0000000000000000000006 /* dsh-duo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dsh-duo.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -180,8 +198,12 @@
 				AB000000000000000000000002 /* DuoPose.swift */,
 				AB000000000000000000000003 /* LocalEngineController.swift */,
 				AB000000000000000000000004 /* RootView.swift */,
-				AB000000000000000000000005 /* Panes.swift */,
-				AB000000000000000000000006 /* WorkspaceLayout.swift */,
+				AB000000000000000000000005 /* CompanionView.swift */,
+				AB000000000000000000000006 /* ForumView.swift */,
+				AB000000000000000000000007 /* NativeCapabilitiesView.swift */,
+				AB000000000000000000000008 /* Panes.swift */,
+				AB000000000000000000000009 /* TavernView.swift */,
+				AB00000000000000000000000A /* WorkspaceLayout.swift */,
 			);
 			name = DshDuoApp;
 			path = Sources/DshDuoApp;
@@ -190,10 +212,15 @@
 		AA0000000000000000000021 /* DshDuoBridge */ = {
 			isa = PBXGroup;
 			children = (
-				AB000000000000000000000007 /* Bridge.swift */,
-				AB000000000000000000000008 /* FlutterEngineBridge.swift */,
-				AB000000000000000000000009 /* DshProtocol.swift */,
-				AB00000000000000000000000A /* LiveBackend.swift */,
+				AB00000000000000000000000B /* Bridge.swift */,
+				AB00000000000000000000000C /* CompanionBackend.swift */,
+				AB00000000000000000000000D /* DshProtocol.swift */,
+				AB00000000000000000000000E /* DshRestResponse.swift */,
+				AB00000000000000000000000F /* FlutterEngineBridge.swift */,
+				AB000000000000000000000010 /* ForumBackend.swift */,
+				AB000000000000000000000011 /* LiveBackend.swift */,
+				AB000000000000000000000012 /* NativeCapabilitiesBackend.swift */,
+				AB000000000000000000000013 /* TavernBackend.swift */,
 			);
 			name = DshDuoBridge;
 			path = Sources/DshDuoBridge;
@@ -202,7 +229,7 @@
 		AA0000000000000000000022 /* DshDuoCore */ = {
 			isa = PBXGroup;
 			children = (
-				AB00000000000000000000000B /* Models.swift */,
+				AB000000000000000000000014 /* Models.swift */,
 			);
 			name = DshDuoCore;
 			path = Sources/DshDuoCore;
@@ -211,62 +238,62 @@
 		AA0000000000000000000023 /* DshDuoNative */ = {
 			isa = PBXGroup;
 			children = (
-				AB00000000000000000000000C /* BridgeShims.swift */,
-				AB00000000000000000000000D /* CompanionSnapshot.swift */,
-				AB00000000000000000000000E /* ContinuedRun.swift */,
-				AB00000000000000000000000F /* DiagnosticsChannel.swift */,
-				AB000000000000000000000010 /* DshPlugin.swift */,
-				AB000000000000000000000011 /* EngineChannel.swift */,
-				AB000000000000000000000012 /* EngineRuntime.swift */,
-				AB000000000000000000000013 /* EngineService.swift */,
-				AB000000000000000000000014 /* EngineSkills.swift */,
-				AB000000000000000000000015 /* FeelChannel.swift */,
-				AB000000000000000000000016 /* FlutterCompat.swift */,
-				AB000000000000000000000017 /* GuestChannel.swift */,
-				AB000000000000000000000018 /* GuestKernelAccess.swift */,
-				AB000000000000000000000019 /* GuestRootfsArchive.swift */,
-				AB00000000000000000000001A /* GuestRootfsInstaller.swift */,
-				AB00000000000000000000001B /* IOSAudioSessionCoordinator.swift */,
-				AB00000000000000000000001C /* IOSBackgroundProtection.swift */,
-				AB00000000000000000000001D /* IOSBrowser.swift */,
-				AB00000000000000000000001E /* IOSCompanionVoice.swift */,
-				AB00000000000000000000001F /* IOSCompanionWidget.swift */,
-				AB000000000000000000000020 /* IOSLiveActivity.swift */,
-				AB000000000000000000000021 /* IOSPhoneActions.swift */,
-				AB000000000000000000000022 /* IOSPhoneBridge.swift */,
-				AB000000000000000000000023 /* IOSPhoneClipboard.swift */,
-				AB000000000000000000000024 /* IOSPhoneCoreActions.swift */,
-				AB000000000000000000000025 /* IOSPhoneCoreDevice.swift */,
-				AB000000000000000000000026 /* IOSPhoneDDI.swift */,
-				AB000000000000000000000027 /* IOSPhoneLink.swift */,
-				AB000000000000000000000028 /* IOSPhoneOperation.swift */,
-				AB000000000000000000000029 /* IOSPhonePairingStore.swift */,
-				AB00000000000000000000002A /* IOSPhoneRPCDispatch.swift */,
-				AB00000000000000000000002B /* IOSPhoneResultEnvelope.swift */,
-				AB00000000000000000000002C /* IOSPhoneRunner.swift */,
-				AB00000000000000000000002D /* IOSPhoneScreen.swift */,
-				AB00000000000000000000002E /* IOSPhoneSelfRunner.swift */,
-				AB00000000000000000000002F /* IOSPhoneTaskConsent.swift */,
-				AB000000000000000000000030 /* IOSSystemTools.swift */,
-				AB000000000000000000000031 /* IslandsChannel.swift */,
-				AB000000000000000000000032 /* LaunchChannel.swift */,
-				AB000000000000000000000033 /* LiveActivityShared.swift */,
-				AB000000000000000000000034 /* NativeBootstrap.swift */,
-				AB000000000000000000000035 /* NativeFilesChannel.swift */,
-				AB000000000000000000000036 /* NativeMediaChannel.swift */,
-				AB000000000000000000000037 /* PerformanceChannel.swift */,
-				AB000000000000000000000038 /* IOSPetOverlay.swift */,
-				AB000000000000000000000039 /* PetOverlayFrameRenderer.swift */,
-				AB00000000000000000000003A /* PetOverlayPack.swift */,
-				AB00000000000000000000003B /* PetOverlayPictureInPicture.swift */,
-				AB00000000000000000000003C /* PetOverlayState.swift */,
-				AB00000000000000000000003D /* PhoneRunnerBootstrap.swift */,
-				AB00000000000000000000003E /* PhoneRunnerObservation.swift */,
-				AB00000000000000000000003F /* ShareChannel.swift */,
-				AB000000000000000000000040 /* ShareInbox.swift */,
-				AB000000000000000000000041 /* SiriIntents.swift */,
-				AB000000000000000000000042 /* UsageChannel.swift */,
-				AB000000000000000000000043 /* VoiceChannel.swift */,
+				AB000000000000000000000015 /* BridgeShims.swift */,
+				AB000000000000000000000016 /* CompanionSnapshot.swift */,
+				AB000000000000000000000017 /* ContinuedRun.swift */,
+				AB000000000000000000000018 /* DiagnosticsChannel.swift */,
+				AB000000000000000000000019 /* DshPlugin.swift */,
+				AB00000000000000000000001A /* EngineChannel.swift */,
+				AB00000000000000000000001B /* EngineRuntime.swift */,
+				AB00000000000000000000001C /* EngineService.swift */,
+				AB00000000000000000000001D /* EngineSkills.swift */,
+				AB00000000000000000000001E /* FeelChannel.swift */,
+				AB00000000000000000000001F /* FlutterCompat.swift */,
+				AB000000000000000000000020 /* GuestChannel.swift */,
+				AB000000000000000000000021 /* GuestKernelAccess.swift */,
+				AB000000000000000000000022 /* GuestRootfsArchive.swift */,
+				AB000000000000000000000023 /* GuestRootfsInstaller.swift */,
+				AB000000000000000000000024 /* IOSAudioSessionCoordinator.swift */,
+				AB000000000000000000000025 /* IOSBackgroundProtection.swift */,
+				AB000000000000000000000026 /* IOSBrowser.swift */,
+				AB000000000000000000000027 /* IOSCompanionVoice.swift */,
+				AB000000000000000000000028 /* IOSCompanionWidget.swift */,
+				AB000000000000000000000029 /* IOSLiveActivity.swift */,
+				AB00000000000000000000002A /* IOSPhoneActions.swift */,
+				AB00000000000000000000002B /* IOSPhoneBridge.swift */,
+				AB00000000000000000000002C /* IOSPhoneClipboard.swift */,
+				AB00000000000000000000002D /* IOSPhoneCoreActions.swift */,
+				AB00000000000000000000002E /* IOSPhoneCoreDevice.swift */,
+				AB00000000000000000000002F /* IOSPhoneDDI.swift */,
+				AB000000000000000000000030 /* IOSPhoneLink.swift */,
+				AB000000000000000000000031 /* IOSPhoneOperation.swift */,
+				AB000000000000000000000032 /* IOSPhonePairingStore.swift */,
+				AB000000000000000000000033 /* IOSPhoneRPCDispatch.swift */,
+				AB000000000000000000000034 /* IOSPhoneResultEnvelope.swift */,
+				AB000000000000000000000035 /* IOSPhoneRunner.swift */,
+				AB000000000000000000000036 /* IOSPhoneScreen.swift */,
+				AB000000000000000000000037 /* IOSPhoneSelfRunner.swift */,
+				AB000000000000000000000038 /* IOSPhoneTaskConsent.swift */,
+				AB000000000000000000000039 /* IOSSystemTools.swift */,
+				AB00000000000000000000003A /* IslandsChannel.swift */,
+				AB00000000000000000000003B /* LaunchChannel.swift */,
+				AB00000000000000000000003C /* LiveActivityShared.swift */,
+				AB00000000000000000000003D /* NativeBootstrap.swift */,
+				AB00000000000000000000003E /* NativeFilesChannel.swift */,
+				AB00000000000000000000003F /* NativeMediaChannel.swift */,
+				AB000000000000000000000040 /* PerformanceChannel.swift */,
+				AB000000000000000000000041 /* IOSPetOverlay.swift */,
+				AB000000000000000000000042 /* PetOverlayFrameRenderer.swift */,
+				AB000000000000000000000043 /* PetOverlayPack.swift */,
+				AB000000000000000000000044 /* PetOverlayPictureInPicture.swift */,
+				AB000000000000000000000045 /* PetOverlayState.swift */,
+				AB000000000000000000000046 /* PhoneRunnerBootstrap.swift */,
+				AB000000000000000000000047 /* PhoneRunnerObservation.swift */,
+				AB000000000000000000000048 /* ShareChannel.swift */,
+				AB000000000000000000000049 /* ShareInbox.swift */,
+				AB00000000000000000000004A /* SiriIntents.swift */,
+				AB00000000000000000000004B /* UsageChannel.swift */,
+				AB00000000000000000000004C /* VoiceChannel.swift */,
 			);
 			name = DshDuoNative;
 			path = Sources/DshDuoNative;
@@ -428,6 +455,15 @@
 				AC000000000000000000000041 /* in Sources */,
 				AC000000000000000000000042 /* in Sources */,
 				AC000000000000000000000043 /* in Sources */,
+				AC000000000000000000000044 /* in Sources */,
+				AC000000000000000000000045 /* in Sources */,
+				AC000000000000000000000046 /* in Sources */,
+				AC000000000000000000000047 /* in Sources */,
+				AC000000000000000000000048 /* in Sources */,
+				AC000000000000000000000049 /* in Sources */,
+				AC00000000000000000000004A /* in Sources */,
+				AC00000000000000000000004B /* in Sources */,
+				AC00000000000000000000004C /* in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
