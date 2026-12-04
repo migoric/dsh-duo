@@ -102,8 +102,9 @@ dsh 的"本机引擎"是在手机上同进程跑 NodeMobile（`dsh web`）。原
 
 - ✅ **远程模式完全可用**：连任意一台跑着 `dsh web` 的机器（Mac / PC / NAS），聊天+审批+轨迹+会话都是真实数据
 - ✅ **本机模式产物已嵌入**：上游 `tooling/ios/prepare-engine.sh` 已生成 NodeMobile + runtime.zip；构建时 `Scripts/embed-engine.sh` 自动编译并嵌入 DshNodeHost / DshFlock / DshRequireBuiltin / DshGuest / DshGuestBridge。用 `Scripts/verify-engine.sh` 校验产物（6/6 OK）。面板里点「启动并连接本机引擎」即可 install → start → 连接本地 `dsh web`；诊断开关 `DSH_DUO_AUTOSTART_ENGINE=1` 可自动跑通同一链路。见 [`docs/ROADMAP.md`](docs/ROADMAP.md) 阶段 2
+- ⚠️ **真机必须装"带引擎的新包"**：模拟器编排的 `build.sh` 只编模拟器；物理 iPhone 上若显示"引擎产物：未嵌入 / notInstalled"，说明是旧包，需重新用 Xcode 构建安装。本机 Xcode 目前未登录 `6Z56UQ4ZJN` 账号，物理机签名构建会报 `No Accounts`。完整步骤见 [`docs/DEVICE-INSTALL.md`](docs/DEVICE-INSTALL.md)
 
-对你自己用的场景，`dsh web` 跑在一台常开的机器上、iPhone Duo 通过局域网连它，是最省电也最稳的配置。
+模拟器已验证：`engine=running` + `connected` + `session/list/create` 真实数据；**物理真机三姿态手感待你本人确认**。不在局域网时，本机引擎不依赖网络可直接用；远程连 Mac 见 [`docs/REMOTE-MAC.md`](docs/REMOTE-MAC.md)。对你自己用的场景，`dsh web` 跑在一台常开的机器上、iPhone Duo 通过局域网连它，是最省电也最稳的配置。
 
 ## 目录
 
