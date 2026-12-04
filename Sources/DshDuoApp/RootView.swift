@@ -61,21 +61,27 @@ struct RootView: View {
                 NavigationStack { NativeCapabilitiesView(backend: nativeCaps) }
             }
             .task {
-                // 诊断开关：一键跑通「安装 → 启动本机引擎 → 连接」链路。
-                let autostart = ProcessInfo.processInfo.environment["DSH_DUO_AUTOSTART_ENGINE"]
-                print("[dsh-duo] autostart env=\(autostart ?? "nil")")
-                if autostart == "1" { showDiagnostics = true }
-                if autostart == "1",
-                   engine.isBundled, backend.connection.state == .idle {
-                    await startLocalEngineAndConnect()
-                    return
+                // 诊断条只在显式开启时显示，避免日常界面被调试信息占据。
+                if ProcessInfo.processInfo.environment["DSH_DUO_AUTOSTART_ENGINE"] == "1" {
+                    showDiagnostics = true
                 }
-                // 有保存的地址就自动连；没有则弹连接面板。
-                if !launchText.isEmpty && backend.connection.state == .idle {
+                guard backend.connection.state == .idle else { return }
+                let saved = launchText.trimmingCharacters(in: .whitespacesAndNewlines)
+
+                // 保存的是远程地址（含远程 Mac / Tailscale IP）时，优先直连，不抢本地引擎。
+                if !saved.isEmpty, !Self.isLocalEngineURL(saved) {
                     await connect()
-                } else if launchText.isEmpty {
-                    showConnect = true
+                    if backend.connection.state == .connected { return }
                 }
+
+                // 否则默认自动完成「安装 → 启动 → 连接」本机引擎，不再要求手动点按钮。
+                if engine.isBundled {
+                    await startLocalEngineAndConnect()
+                    if backend.connection.state == .connected { return }
+                }
+
+                // 有地址但都失败了 / 没地址：弹出连接面板让用户填地址。
+                showConnect = true
             }
         }
         .onHingeChange { _, new in
@@ -94,19 +100,25 @@ struct RootView: View {
         }
     }
 
-    /// 本机引擎完整链路：安装 → 启动 → 等它给出 URL/token → 用同一个 LiveBackend 连接。
+    /// 本机引擎完整链路：按需安装 → 启动 → 等它给出 URL/token → 用同一个 LiveBackend 连接。
     private func startLocalEngineAndConnect() async {
+        await engine.refresh()
         print("[dsh-duo] local engine start: bundled=\(engine.isBundled) phase=\(engine.phase)")
         // install() 自己会比对 manifest，已安装时是 no-op；先装再启动可避免漏判初始 phase。
-        await engine.install()
-        if engine.lastError != nil {
-            print("[dsh-duo] install error: \(engine.lastError ?? "")")
-            return
+        // 每帧 refresh 会更新 status，isBundled 只反映随包产物，不能代替运行时安装状态。
+        if engine.phase != "running" && engine.phase != "starting" {
+            await engine.install()
+            if engine.lastError != nil {
+                print("[dsh-duo] install error: \(engine.lastError ?? "")")
+                return
+            }
         }
-        await engine.start()
-        if engine.lastError != nil {
-            print("[dsh-duo] start error: \(engine.lastError ?? "")")
-            return
+        if engine.phase != "running" && engine.phase != "starting" {
+            await engine.start()
+            if engine.lastError != nil {
+                print("[dsh-duo] start error: \(engine.lastError ?? "")")
+                return
+            }
         }
         for i in 0..<40 {
             await engine.refresh()
@@ -122,6 +134,13 @@ struct RootView: View {
             try? await Task.sleep(for: .milliseconds(500))
         }
         backend.connection.statusText = "本机引擎已启动，但还没有给出访问地址。"
+    }
+
+    /// 本机引擎给出的地址是 127.0.0.1 / localhost；其余（含远程 Mac、Tailscale IP）算远程。
+    private static func isLocalEngineURL(_ text: String) -> Bool {
+        guard let parsed = DshWire.parseLaunchURL(text) else { return false }
+        guard let host = parsed.base.host?.lowercased() else { return false }
+        return host == "127.0.0.1" || host == "localhost" || host == "::1"
     }
 
     // MARK: - 主视图：对话
